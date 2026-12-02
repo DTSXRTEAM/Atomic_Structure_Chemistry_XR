@@ -8655,7 +8655,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 523446388b450414d881738b0b6b224c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  zoomManager: {fileID: 1850564456}
 --- !u!1001 &560313781
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15410,7 +15409,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 523446388b450414d881738b0b6b224c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  zoomManager: {fileID: 1850564456}
 --- !u!65 &886598528
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -16441,7 +16439,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &938801781
 RectTransform:
   m_ObjectHideFlags: 0
@@ -24867,36 +24865,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03b1b72940dd76c45839c56a39d12004, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  zoomDuration: 20
-  zoomMultiplier: 800
-  zoomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 1
-      outSlope: 1
-      tangentMode: 34
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 1
-      value: 1
-      inSlope: 1
-      outSlope: 1
-      tangentMode: 34
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  nextTarget: {fileID: 0}
-  startNextAt: 0.07
-  skyboxManager: {fileID: 1850564457}
-  skyboxTrigger: 0.5
 --- !u!114 &1408259471
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24909,8 +24877,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 10046556801dacc49a483298b0ac90fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  hideAtProgress: 0.9
-  zoomTarget: {fileID: 1408259470}
 --- !u!114 &1408259472
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36950,8 +36916,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8458e13e5b174964f9e6f98f1bb1a2f9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  firstTarget: {fileID: 0}
-  warpEffect: {fileID: 1583808412}
 --- !u!114 &1850564457
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36964,8 +36928,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3ad268cd772876d46a802d929d14050b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  firstSkybox: {fileID: 2100000, guid: dcbfc750afcae6b41bf3c6651202343a, type: 2}
-  secondSkybox: {fileID: 2100000, guid: a4be220830e90ea4eb88b48b7fd376ce, type: 2}
 --- !u!1001 &1859469076
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -63896,36 +63858,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03b1b72940dd76c45839c56a39d12004, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  zoomDuration: 20
-  zoomMultiplier: 80
-  zoomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 1
-      outSlope: 1
-      tangentMode: 34
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 1
-      value: 1
-      inSlope: 1
-      outSlope: 1
-      tangentMode: 34
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  nextTarget: {fileID: 0}
-  startNextAt: 0.07
-  skyboxManager: {fileID: 1850564457}
-  skyboxTrigger: 0.5
 --- !u!114 &919132147649072579
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -63938,8 +63870,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 10046556801dacc49a483298b0ac90fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  hideAtProgress: 0.9
-  zoomTarget: {fileID: 919132147649072578}
 --- !u!1 &919132147662211308
 GameObject:
   m_ObjectHideFlags: 0
@@ -111568,7 +111498,7 @@ Transform:
   m_GameObject: {fileID: 4903401296773658740}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.6, z: 8}
+  m_LocalPosition: {x: 0.261, y: 1.224, z: 8}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
