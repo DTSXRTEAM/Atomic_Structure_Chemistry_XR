@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 public class ModelManager : MonoBehaviour
 {
@@ -7,11 +8,19 @@ public class ModelManager : MonoBehaviour
     [SerializeField] private GameObject swarmParent;
     [SerializeField] private GameObject largeBacteriaParent;
 
-    [Header("3D Model")]
-    [SerializeField] private GameObject modelPrefab;
+    [Header("3D Models")]
+    [SerializeField] private GameObject modelPrefab;      // Bacteria
+    [SerializeField] private GameObject moleculePrefab;   // Molecule
+    [SerializeField] private GameObject atomPrefab;       // Atom
+
+    [Header("Spawn Settings")]
     [SerializeField] private Transform spawnPoint;
 
+    [Header("Camera")]
+    [SerializeField] private Camera mainCamera;
+
     private GameObject currentModel;
+    private int currentModelIndex = 0;
 
     private void Start()
     {
@@ -20,16 +29,52 @@ public class ModelManager : MonoBehaviour
 
     private void Update()
     {
-        // Press A to test
         if (Input.GetKeyDown(KeyCode.A))
         {
-            ShowModel();
+            AdvanceSequence();
         }
     }
 
-    public void ShowModel()
+    private void AdvanceSequence()
     {
-        // Hide existing objects
+        switch (currentModelIndex)
+        {
+            case 0:
+
+                HideSceneObjects();
+
+                currentModel = Instantiate(
+                    modelPrefab,
+                    spawnPoint.position,
+                    spawnPoint.rotation,
+                    spawnPoint);
+
+                currentModelIndex = 1;
+
+                break;
+
+            case 1:
+
+                currentModelIndex = 2;
+
+                StartCoroutine(
+                    TransitionToModel(moleculePrefab));
+
+                break;
+
+            case 2:
+
+                currentModelIndex = 3;
+
+                StartCoroutine(
+                    TransitionToModel(atomPrefab));
+
+                break;
+        }
+    }
+
+    private void HideSceneObjects()
+    {
         if (uiCanvas != null)
             uiCanvas.SetActive(false);
 
@@ -38,28 +83,53 @@ public class ModelManager : MonoBehaviour
 
         if (largeBacteriaParent != null)
             largeBacteriaParent.SetActive(false);
+    }
 
-        // Show model
-        //if (modelPrefab != null)
-        //{
-        //    modelPrefab.SetActive(true);
+    private IEnumerator TransitionToModel(GameObject nextPrefab)
+    {
+        yield return StartCoroutine(ZoomInTransition(15f));
 
-        //    if (spawnPoint != null)
-        //    {
-        //        modelPrefab.transform.position = spawnPoint.position;
-        //        modelPrefab.transform.rotation = spawnPoint.rotation;
-        //    }
-        //}
-
-        if (currentModel == null && modelPrefab != null)
+        if (currentModel != null)
         {
-            currentModel = Instantiate(
-                modelPrefab,
-                spawnPoint.position,
-                spawnPoint.rotation,
-                spawnPoint);
-
-            currentModel.SetActive(true);
+            Destroy(currentModel);
         }
+
+        currentModel = Instantiate(
+            nextPrefab,
+            spawnPoint.position,
+            spawnPoint.rotation,
+            spawnPoint);
+    }
+
+    private IEnumerator ZoomInTransition(float distance)
+    {
+        Vector3 startPos = mainCamera.transform.position;
+
+        Vector3 targetPos =
+            startPos +
+            mainCamera.transform.forward * distance;
+
+        float duration = 0.5f;
+        float elapsed = 0f;
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+
+            float t = elapsed / duration;
+
+            // Ease In (rocket acceleration effect)
+            t = t * t;
+
+            mainCamera.transform.position =
+                Vector3.Lerp(
+                    startPos,
+                    targetPos,
+                    t);
+
+            yield return null;
+        }
+
+        mainCamera.transform.position = targetPos;
     }
 }

@@ -19343,7 +19343,10 @@ MonoBehaviour:
   swarmParent: {fileID: 1029378248}
   largeBacteriaParent: {fileID: 1342330460}
   modelPrefab: {fileID: 2177778920579233504, guid: 4db41a3a759e3064c8641e397350183f, type: 3}
+  moleculePrefab: {fileID: 6658071426505672994, guid: 168dbf42fe99d41cab7cbec85199e0bb, type: 3}
+  atomPrefab: {fileID: 353627907305662888, guid: 00c71241a4e584aa9b5aa1ea2155ff22, type: 3}
   spawnPoint: {fileID: 1753341478}
+  mainCamera: {fileID: 6042431098976100654}
 --- !u!1001 &1128141081
 PrefabInstance:
   m_ObjectHideFlags: 0
